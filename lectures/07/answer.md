@@ -116,4 +116,9 @@ Codexを使って環境準備、planの確認、デプロイ、質問の送信�
 
 ## 片付け
 
-後で行う（2026年12月6日、宿題提出後）。今回作成した36件をTerraformで削除し、最後にstate用S3を教材のスクリプトで削除する。削除結果はこの欄に追記する。
+2026年12月6日、提出後に片付けた。
+
+- `terraform destroy`：`Destroy complete! Resources: 36 destroyed.`
+- `terraform state list`：表示なし（管理対象0件）。
+- state用S3：削除済み。教材の削除スクリプトはクエリの解釈エラーで止まったため、AWS SDKで同じバケットのバージョン・削除マーカー13件を消してから、バケットを削除した。
+- AWSのAPIで、今回のS3、CloudFront、Lambda、API Gateway、Cognito、CloudWatch Logs、Lambda用IAMロールが残っていないことを確認した。
